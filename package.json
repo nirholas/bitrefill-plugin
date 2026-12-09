@@ -28,9 +28,18 @@
   "author": "nirholas",
   "license": "SEE LICENSE IN LICENSE",
   "devDependencies": {
-    "@vercel/node": "^3.0.0",
+    "@vercel/node": "^38.0.0",
     "bun": "^1.4.5",
     "prettier": "^3.0.0",
     "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "tar": "^8.1.6",
+    "undici": "^6.29.1",
+    "@fastify/busboy": "^3.2.7",
+    "glob": "^15.0.3",
+    "minimatch@>=7": "^11.0.12",
+    "path-to-regexp": "^6.3.0",
+    "ajv": "^8.20.0"
   }
 }
