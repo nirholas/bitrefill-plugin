@@ -1,11 +1,22 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bitrefill-plugin documentation</title>
-<meta name="description" content="Bitrefill plugins for SperaxOS — Default, Markdown, Standalone, and OpenAPI types">
-<meta property="og:title" content="bitrefill-plugin documentation">
-<meta property="og:description" content="Bitrefill plugins for SperaxOS — Default, Markdown, Standalone, and OpenAPI types">
+<title>Bitrefill plugin for SperaxOS: gift cards, eSIMs and top-ups with crypto</title>
+<meta name="description" content="Bitrefill plugins for SperaxOS: TypeScript edge API handlers that let an AI agent search and buy gift cards, eSIMs and phone top-ups with crypto. Four plugin types: default, markdown, standalone and OpenAPI.">
+<link rel="canonical" href="https://nirholas.github.io/bitrefill-plugin/">
+<meta property="og:title" content="Bitrefill plugin for SperaxOS: gift cards, eSIMs and top-ups with crypto">
+<meta property="og:description" content="Bitrefill plugins for SperaxOS: TypeScript edge API handlers that let an AI agent search and buy gift cards, eSIMs and phone top-ups with crypto. Four plugin types: default, markdown, standalone and OpenAPI.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nirholas.github.io/bitrefill-plugin/">
+<meta property="og:site_name" content="bitrefill-plugin">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/nirholas/bitrefill-plugin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitrefill plugin for SperaxOS: gift cards, eSIMs and top-ups with crypto">
+<meta name="twitter:description" content="Bitrefill plugins for SperaxOS: TypeScript edge API handlers that let an AI agent search and buy gift cards, eSIMs and phone top-ups with crypto. Four plugin types: default, markdown, standalone and OpenAPI.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/nirholas/bitrefill-plugin">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Bitrefill Plugin for SperaxOS","description":"Bitrefill plugins for SperaxOS: TypeScript edge API handlers that let an AI agent search and buy gift cards, eSIMs and phone top-ups with crypto. Four plugin types: default, markdown, standalone and OpenAPI.","url":"https://nirholas.github.io/bitrefill-plugin/","codeRepository":"https://github.com/nirholas/bitrefill-plugin","programmingLanguage":"TypeScript","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"}}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -70,7 +81,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / bitrefill-plugin</span>
   <h1>bitrefill-plugin</h1>
-  <p class="lede">Bitrefill plugins for SperaxOS — Default, Markdown, Standalone, and OpenAPI types</p>
+  <p class="lede">Four plugins, written as TypeScript edge API handlers, that let an AI agent search Bitrefill products and buy gift cards, eSIMs and phone top-ups with crypto.</p>
   <div class="badges"><span class="badge">v1.0.0</span><span class="badge">SEE LICENSE IN LICENSE</span><span class="badge">TypeScript</span></div>
   <div class="cta">
     <a class="btn" href="#start">Get started</a>
@@ -79,7 +90,13 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   <div class="install"><code>git clone https://github.com/nirholas/bitrefill-plugin.git</code><button class="copy" type="button">Copy</button></div>
 </section>
 
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Plugins</h3><p>See the <a href="https://github.com/nirholas/bitrefill-plugin#readme">full documentation</a> for details.</p></div><div class="card"><h3>File Structure</h3><p>See the <a href="https://github.com/nirholas/bitrefill-plugin#readme">full documentation</a> for details.</p></div><div class="card"><h3>Plugin 1 Bitrefill Default  sperax-bitrefill</h3><p>See the <a href="https://github.com/nirholas/bitrefill-plugin#readme">full documentation</a> for details.</p></div><div class="card"><h3>Plugin 3 Bitrefill Store Standalone  bitrefill-store</h3><p>See the <a href="https://github.com/nirholas/bitrefill-plugin#readme">full documentation</a> for details.</p></div><div class="card"><h3>Plugin 4 Bitrefill API OpenAPI  bitrefill-openapi</h3><p>See the <a href="https://github.com/nirholas/bitrefill-plugin#readme">full documentation</a> for details.</p></div><div class="card"><h3>Authentication</h3><p>See the <a href="https://github.com/nirholas/bitrefill-plugin#readme">full documentation</a> for details.</p></div></div></section>
+<section id="features"><h2 class="sec">What it does</h2><p class="sub">Four plugin types for the same Bitrefill service.</p><div class="grid">
+<div class="card"><h3>Bitrefill (default)</h3><p><code>sperax-bitrefill</code>: 10 actions covering product search, invoices, orders, eSIMs, phone checks and crypto deposits.</p></div>
+<div class="card"><h3>Bitrefill Catalog (markdown)</h3><p><code>bitrefill-catalog</code>: product catalogs, order reports and receipts returned as formatted markdown.</p></div>
+<div class="card"><h3>Bitrefill Store (standalone)</h3><p><code>bitrefill-store</code>: a full-screen storefront with denomination picker and checkout, served as one HTML file.</p></div>
+<div class="card"><h3>Bitrefill API (OpenAPI)</h3><p><code>bitrefill-openapi</code>: an OpenAPI 3.0 description of the Bitrefill API for spec-driven plugin hosts.</p></div>
+<div class="card"><h3>Authentication</h3><p>A Personal API token (Bearer) or a Business/Affiliate API ID and secret (Basic), passed in each request body.</p></div>
+</div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>

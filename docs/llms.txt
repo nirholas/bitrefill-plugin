@@ -1,0 +1,8 @@
+# Bitrefill Plugin for SperaxOS
+
+> Four plugins, written as TypeScript edge API handlers, that let an AI agent search Bitrefill products and buy gift cards, eSIMs and phone top-ups with crypto. All rights reserved (see LICENSE).
+
+- [Documentation](https://nirholas.github.io/bitrefill-plugin/): overview of the four plugin types
+- [Getting started](https://nirholas.github.io/bitrefill-plugin/getting-started.html): clone, build and run locally
+- [Examples](https://nirholas.github.io/bitrefill-plugin/examples.html): file layout and development commands
+- [Source and README](https://github.com/nirholas/bitrefill-plugin): full reference, FAQ and authentication details

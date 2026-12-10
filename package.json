@@ -1,7 +1,8 @@
 {
   "name": "bitrefill-plugin",
   "version": "1.0.0",
-  "description": "Bitrefill plugins for SperaxOS — Default, Markdown, Standalone, and OpenAPI types",
+  "description": "Bitrefill plugins for SperaxOS: default, markdown, standalone and OpenAPI plugin types that let an AI agent buy gift cards, eSIMs and phone top-ups with crypto",
+  "homepage": "https://nirholas.github.io/bitrefill-plugin/",
   "private": true,
   "repository": {
     "type": "git",
@@ -21,9 +22,14 @@
     "bitrefill",
     "gift-cards",
     "esims",
+    "phone-top-up",
     "crypto-shopping",
+    "crypto-payments",
     "sperax",
-    "plugin"
+    "ai-plugin",
+    "openapi",
+    "edge-functions",
+    "typescript"
   ],
   "author": "nirholas",
   "license": "SEE LICENSE IN LICENSE",

@@ -1,6 +1,24 @@
 # Bitrefill Plugin for SperaxOS
 
-Four plugin types covering all Bitrefill API actions — built for [plugin.delivery](https://github.com/nirholas/plugin.delivery).
+Bitrefill Plugin for SperaxOS is a set of four plugins, written as TypeScript edge API handlers, that lets an AI agent search Bitrefill products and buy gift cards, eSIMs and phone top-ups with crypto. It is built for [plugin.delivery](https://github.com/nirholas/plugin.delivery).
+
+## Quick start
+
+```bash
+git clone https://github.com/nirholas/bitrefill-plugin.git
+cd bitrefill-plugin
+bun install
+bun run build   # writes public/index.json from src/*.json
+bun run dev     # vercel dev, serves the handlers locally
+```
+
+Then call a handler. Credentials travel in the JSON body, exactly as the plugin host sends them (replace `YOUR_API_KEY` with a token from [bitrefill.com/account/developers](https://www.bitrefill.com/account/developers)):
+
+```bash
+curl -X POST http://localhost:3000/api/sperax-bitrefill/search \
+  -H 'Content-Type: application/json' \
+  -d '{"apiKey":"YOUR_API_KEY","q":"amazon","country":"US","limit":5}'
+```
 
 ## Plugins
 
@@ -66,9 +84,9 @@ tsconfig.json                 ← TypeScript config (edge-compatible)
 
 ---
 
-## Plugin 1: Bitrefill (Default) — `sperax-bitrefill`
+## Plugin 1: Bitrefill (Default): `sperax-bitrefill`
 
-Server-rendered JSON — AI formats responses naturally.
+Server-rendered JSON. The AI formats responses naturally.
 
 **10 actions:**
 
@@ -87,9 +105,9 @@ Server-rendered JSON — AI formats responses naturally.
 
 ---
 
-## Plugin 2: Bitrefill Catalog (Markdown) — `bitrefill-catalog`
+## Plugin 2: Bitrefill Catalog (Markdown): `bitrefill-catalog`
 
-Pre-formatted rich text returned directly — no AI post-processing.
+Pre-formatted rich text returned directly, with no AI post-processing.
 
 **3 actions:**
 
@@ -101,27 +119,27 @@ Pre-formatted rich text returned directly — no AI post-processing.
 
 ---
 
-## Plugin 3: Bitrefill Store (Standalone) — `bitrefill-store`
+## Plugin 3: Bitrefill Store (Standalone): `bitrefill-store`
 
-Full dark-mode React/HTML storefront in an iframe.
+Full dark-mode storefront (plain HTML and JavaScript) in an iframe.
 
 **Features:**
 - Product search with country + type filters
 - Denomination picker (fixed packages + range input)
 - Phone number input for top-ups
-- Payment method selector (Balance, BTC, Lightning, ETH, USDC, USDT, SOL)
+- Payment method selector (account balance, Bitcoin, Lightning, Ethereum, USDC on Polygon, USDT on Tron, Solana)
 - Invoice creation with live payment status
 - `postMessage` bridge to notify parent AI frame on purchase
 
-Served by `api/bitrefill-store/app.ts` — single self-contained HTML file, no build step.
+Served by `api/bitrefill-store/app.ts`: a single self-contained HTML file with no build step and no React.
 
 **Settings injection:** reads `API_KEY` / `API_ID` / `API_SECRET` via `postMessage` from plugin host frame, or `?apiKey=` URL param for local testing.
 
 ---
 
-## Plugin 4: Bitrefill API (OpenAPI) — `bitrefill-openapi`
+## Plugin 4: Bitrefill API (OpenAPI): `bitrefill-openapi`
 
-Auto-generated from a full OpenAPI 3.0 spec — no custom handlers beyond spec serving.
+Auto-generated from a full OpenAPI 3.0 spec, with no custom handlers beyond spec serving.
 
 **Endpoints covered:**
 
@@ -160,9 +178,9 @@ Get credentials at [bitrefill.com/account/developers](https://www.bitrefill.com/
 ## Architecture
 
 All API handlers use `api/_utils.ts` for:
-- `getAuthHeader()` — supports both Bearer (Personal) and Basic (Business/Affiliate)
-- `handleOptions()` — CORS preflight (`OPTIONS` → 204)
-- `jsonResponse()` / `errorResponse()` / `markdownResponse()` — consistent response format with CORS headers
+- `getAuthHeader()`: supports both Bearer (Personal) and Basic (Business/Affiliate)
+- `handleOptions()`: CORS preflight (`OPTIONS` → 204)
+- `jsonResponse()` / `errorResponse()` / `markdownResponse()`: consistent response format with CORS headers
 - All handlers run on Vercel Edge Runtime
 
 ---
@@ -186,7 +204,7 @@ Copy these files into [nirholas/plugin.delivery](https://github.com/nirholas/plu
 
 ## Wiring an agent to these plugins
 
-This repository ships the four plugins only — no agent definition is included here.
+This repository ships the four plugins only, so no agent definition is included here.
 To let an agent use them, add the plugin identifier to the agent's `plugins` array in
 whichever agent repository the agent lives in:
 
@@ -216,6 +234,36 @@ bun run deploy     # Deploy to Vercel production
 `src/` and writes the discovery registry to `public/index.json`. CI runs it on
 every push and fails if the file is not produced, so re-run it whenever you add
 or edit a plugin definition.
+
+## FAQ
+
+### What does the Bitrefill plugin for SperaxOS do?
+
+It exposes the Bitrefill API to an AI agent. The default plugin (`sperax-bitrefill`) has 10 actions: search products, read product details, check the account balance, create and read invoices, fetch orders and redemption codes, validate phone numbers, buy or top up eSIMs, and create a crypto deposit. The other three plugin types present the same service as markdown reports, a standalone storefront, and an OpenAPI spec.
+
+### Which Bitrefill credentials do I need?
+
+Either a Personal API token (`apiKey`, sent as a Bearer token) or a Business/Affiliate `apiId` plus `apiSecret` (sent as Basic auth). Create them at [bitrefill.com/account/developers](https://www.bitrefill.com/account/developers). Each handler reads them from the request body and forwards them to `https://api.bitrefill.com/v2`. The handlers keep no state and have no database.
+
+### Which payment methods does the storefront offer?
+
+Account balance, Bitcoin, Lightning, Ethereum, USDC (Polygon), USDT (Tron) and Solana. The `createDeposit` action funds a Business API balance in USD, EUR or BTC.
+
+### How many items can one invoice hold?
+
+Up to 20 products. The invoice handler rejects larger requests with an error.
+
+### Where is the plugin hosted?
+
+Nowhere by default. The manifests build their URLs from the `PLUGIN_DOMAIN` environment variable (see `.env.example`), which falls back to `https://plugin.delivery`. That host currently returns HTTP 402, so deploy the handlers to your own Vercel project and set `PLUGIN_DOMAIN` to its URL, or run them locally with `bun run dev`.
+
+### Can I call the handlers without SperaxOS?
+
+Yes. Each handler is a standard `Request` to `Response` function that runs on Vercel's Edge Runtime, so you can POST JSON to it directly as in the quick start. `api/bitrefill-openapi/spec.ts` serves an OpenAPI 3.0 description of the underlying Bitrefill API.
+
+### Can I use this code in my own project?
+
+Not without permission. The LICENSE is "All rights reserved", so contact the owner before copying or redistributing it.
 
 ## API Reference
 

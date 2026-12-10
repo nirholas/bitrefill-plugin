@@ -1,6 +1,6 @@
 # Getting started with bitrefill-plugin
 
-Bitrefill plugins for SperaxOS — Default, Markdown, Standalone, and OpenAPI types
+Bitrefill plugins for SperaxOS: default, markdown, standalone and OpenAPI plugin types for buying gift cards, eSIMs and phone top-ups with crypto.
 
 ## Install
 
