@@ -34,7 +34,7 @@
   "author": "nirholas",
   "license": "SEE LICENSE IN LICENSE",
   "devDependencies": {
-    "@vercel/node": "^38.0.0",
+    "@vercel/node": "^42.0.0",
     "bun": "^1.4.5",
     "prettier": "^3.10.3",
     "typescript": "^7.0.2"
